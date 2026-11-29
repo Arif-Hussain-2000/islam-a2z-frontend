@@ -61,6 +61,23 @@ export const Chapter = () => {
 
     fetchData();
   }, [bookId]);
+  useEffect(() => {
+  if (!loading) {
+    const savedScroll = sessionStorage.getItem("chapterScroll");
+    const savedTab = sessionStorage.getItem("chapterTab");
+
+    if (savedTab !== null) {
+      setActiveTab(Number(savedTab));
+    }
+
+    if (savedScroll !== null) {
+      window.scrollTo(0, Number(savedScroll));
+    }
+
+    sessionStorage.removeItem("chapterScroll");
+    sessionStorage.removeItem("chapterTab");
+  }
+}, [loading]);
 
   const searchHadith = async (e) => {
     e.preventDefault();
@@ -111,6 +128,15 @@ export const Chapter = () => {
       </div>
     );
   }
+  const openHadith = (chapterId) =>{
+    sessionStorage.setItem(
+      "chapterScroll",window.scrollY
+    );
+    sessionStorage.setItem(
+      "chapterTab",activeTab
+    );
+  }
+  
 
   return (
     <main className="min-h-screen">
@@ -232,6 +258,7 @@ export const Chapter = () => {
                 <div className="space-y-4">
                   {chapters.map((chapter) => (
                     <Link
+                      onClick={()=>{openHadith(chapter._id)}}
                       dir={language === "urdu" ? "rtl" : "ltr"}
                       key={chapter._id}
                       to={`/books/${bookId}/chapters/${chapter._id}/hadiths`}

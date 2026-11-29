@@ -51,7 +51,7 @@ export const Footer = () => {
                 Books
               </a>
 
-              <a href="/connect" className="transition text-[#385d50] hover:text-[#385d50] hover:font-bold ">
+              <a href="/course" className="transition text-[#385d50] hover:text-[#385d50] hover:font-bold ">
                 Courses
               </a>
             </div>
@@ -63,18 +63,18 @@ export const Footer = () => {
            
 
             <div className="mt-4 flex flex-col gap-3 text-sm">
-              <a href="/books" className="transition text-[#385d50] hover:text-[#385d50] hover:font-bold" >
+              <a href="/feature" className="transition text-[#385d50] hover:text-[#385d50] hover:font-bold" >
                 Features
               </a>
 
-              <a href="/books" className="transition text-[#385d50] hover:text-[#385d50] hover:font-bold">
+              <a href="/team" className="transition text-[#385d50] hover:text-[#385d50] hover:font-bold">
                 Team
               </a>
 
-              <a href="/books" className="transition text-[#385d50] hover:text-[#385d50] hover:font-bold">
+              <a href="/policy" className="transition text-[#385d50] hover:text-[#385d50] hover:font-bold">
                 Privacy Policy
               </a>
-              <a href="/books" className="transition text-[#385d50] hover:text-[#385d50] hover:font-bold">
+              <a href="https://www.instagram.com/theislama2z/" className="transition text-[#385d50] hover:text-[#385d50] hover:font-bold">
                 Contact us
               </a>
             </div>
@@ -86,7 +86,7 @@ export const Footer = () => {
         <div className="mt-10 flex flex-col gap-3 border-t border-[#385d50] pt-6 text-sm text-[#385d50] md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Islam A2Z. All rights reserved.Designed by <a href="https://www.instagram.com/aaqeeb_visuals?avpt=bzl6M2l0NndqZnB1">aaqeeb_visuals</a></p>
 
-          <a href="/" className="transition text-[#385d50] hover:text-[#385d50] hover:font-bold">Privacy Policy</a>
+          <a href="/policy" className="transition cursor-not-allowed text-[#385d50] hover:text-[#385d50] hover:font-bold">Privacy Policy</a>
         </div>
       </div>
     </footer>

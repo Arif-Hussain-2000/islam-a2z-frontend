@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
-import { useParams, useSearchParams } from "react-router-dom";
+import { useParams, useSearchParams,useNavigate } from "react-router-dom";
 
 export const Hadith = () => {
+  const navigate = useNavigate();
+  const {bookId}= useParams();
   const [searchParams] = useSearchParams();
   const searchNumber = searchParams.get("hadithNumber");
   const { chapterId } = useParams();
+  const [hadithNumber, setHadithNumber] = useState("");
 
   const [activeTab, setActiveTab] = useState(1);
 
@@ -12,10 +15,11 @@ export const Hadith = () => {
   const [chapter, setChapter] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
   const [language, setLanguage] = useState("urdu");
   const [currentHadithIndex, setCurrentHadithIndex] = useState(0);
   const [lightMode, setLightMode] = useState(false);
+    const [searchError, setSearchError] = useState("");
+  
 
   useEffect(() => {
     const fetchData = async () => {
@@ -62,6 +66,40 @@ export const Hadith = () => {
     fetchData();
   }, [chapterId, searchNumber]);
 
+  const searchHadith = async (e) => {
+    e.preventDefault();
+
+    if (!hadithNumber.trim()) {
+      setSearchError("");
+      return;
+    }
+
+    setSearchError("");
+
+    try {
+      const response = await fetch(
+        `${process.env.REACT_APP_API_URL}/api/hadiths?bookId=${bookId}&hadithNumber=${hadithNumber}`,
+      );
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch hadith");
+      }
+
+      const data = await response.json();
+
+      if (!data) {
+        setSearchError("Hadith not found");
+        return;
+      }
+
+      navigate(
+        `/books/${data.bookId}/chapters/${data.chapterId}/hadiths?hadithNumber=${data.hadithNumber}`,
+      );
+    } catch (error) {
+      console.log("Error fetching hadith:", error);
+    }
+  };
+
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#f8f7f2]">
@@ -87,6 +125,8 @@ export const Hadith = () => {
   const cardBorder = lightMode ? "border-gray-200" : "border-black";
   const readingText = lightMode ? "text-gray-800" : "text-black";
 
+
+
   return (
     <main className="min-h-screen bg-[#385d50]">
       {/* Header */}
@@ -99,6 +139,33 @@ export const Hadith = () => {
           <p className="mx-auto mt-4 max-w-2xl py-4 text-base font-semibold leading-7 text-white md:text-2xl">
             Total Number of Hadith in this Chapter: {hadiths.length}
           </p>
+          <div>
+            {/* Page Heading */}
+            <div className="mb-10 text-center" dir="ltr">
+              <form
+                onSubmit={searchHadith}
+                className="mx-auto mb-5 flex w-full max-w-md"
+              >
+                <input
+                  type="text"
+                  value={hadithNumber}
+                  onChange={(e) => {
+                    setHadithNumber(e.target.value);
+                  }}
+                  placeholder="Enter Hadith No."
+                  className="w-full rounded-l-lg border px-4 py-2 pr-10"
+                />
+
+                <button className="rounded-r-lg bg-[#f9bf29] px-5 py-2 text-white ">
+                  <i className="bi-search font-extrabold"></i>
+                </button>
+              </form>
+
+              {searchError && (
+                <p className="mt-2 text-sm text-red-600">{searchError}</p>
+              )}
+            </div>
+          </div>
 
           <h2
             className={`text-2xl font-bold tracking-tight text-white md:text-3xl ${language === "urdu" ? "urdu-text" : ""}`}
