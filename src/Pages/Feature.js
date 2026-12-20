@@ -1,4 +1,3 @@
-
 const features = [
   {
     icon: "bi-search",
@@ -59,44 +58,44 @@ const features = [
 export const Feature = () => {
   return (
     <div>
-     <section className=" bg-[#385d50]">
+      <section className=" bg-[#385d50]">
         <div className="mx-auto max-w-7xl px-6 py-14 text-center">
           <h1 className="text-4xl font-bold tracking-tight text-white md:text-6xl">
             Features
           </h1>
 
           <p className="mx-auto py-4 mt-4 max-w-2xl text-base leading-7 font-semibold  text-white text-xxl md:text-2xl">
-An online platform dedicated to making Islamic Content easily accessible to everyone.          </p>
+            An online platform dedicated to making Islamic Content easily
+            accessible to everyone.{" "}
+          </p>
         </div>
       </section>
-    <section className="max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-      <div className="mx-20 mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
+      <section className="max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="mx-20 mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
+          {/* Feature Cards */}
 
-        {/* Feature Cards */}
+          {features.map((feature, index) => (
+            <div
+              key={index}
+              className="group rounded-xl bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md sm:p-6 lg:p-8"
+            >
+              <div className="flex justify-center">
+                <i
+                  className={`bi ${feature.icon} p-5 text-3xl text-black transition duration-300 group-hover:scale-110`}
+                ></i>
+              </div>
 
-        {features.map((feature, index) => (
-          <div
-            key={index}
-            className="group rounded-xl bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md sm:p-6 lg:p-8"
-          >
-            <div className="flex justify-center">
-              <i
-                className={`bi ${feature.icon} p-5 text-3xl text-black transition duration-300 group-hover:scale-110`}
-              ></i>
+              <h3 className="mt-4 text-lg font-bold text-gray-900 transition duration-300 group-hover:text-gray-700 sm:mt-6 sm:text-xl">
+                {feature.title}
+              </h3>
+
+              <p className="mt-3 text-justify text-sm leading-7 text-gray-500">
+                {feature.description}
+              </p>
             </div>
-
-            <h3 className="mt-4 text-lg font-bold text-gray-900 transition duration-300 group-hover:text-gray-700 sm:mt-6 sm:text-xl">
-              {feature.title}
-            </h3>
-
-            <p className="mt-3 text-justify text-sm leading-7 text-gray-500">
-              {feature.description}
-            </p>
-          </div>
-        ))}
-
-      </div>
-    </section>
+          ))}
+        </div>
+      </section>
     </div>
   );
 };

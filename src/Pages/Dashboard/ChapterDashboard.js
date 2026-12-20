@@ -254,13 +254,13 @@ export const ChapterDashboard = () => {
   };
 
   return (
-    <div className="mt-8 rounded-xl border border-green-100 bg-white p-6 shadow-sm">
+    <div className="mt-8 rounded-xl  bg-white p-6 shadow-sm">
 
       {/* HEADER */}
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-xl font-bold text-gray-900">Chapters</h2>
+          <h2 className="text-xl font-bold text-[#385d50]">Chapters</h2>
         </div>
 
         <div className="flex gap-3">
@@ -268,7 +268,7 @@ export const ChapterDashboard = () => {
           {/* ADD BUTTON */}
 
           <button
-            className="rounded-lg bg-green-700 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-green-800"
+            className="rounded-lg bg-[#385d50] px-5 py-2.5 text-sm font-medium text-white transition "
             onClick={() => {
               setSelectedBook("");
               setChapterNumber("");
@@ -285,7 +285,7 @@ export const ChapterDashboard = () => {
           {/* UPDATE BUTTON */}
 
           <button
-            className="rounded-lg border border-green-200 px-5 py-2.5 text-sm font-medium text-green-700 transition hover:bg-green-50"
+            className="rounded-lg border border-[#385d50] px-5 py-2.5 text-sm font-medium text-[#385d50] transition "
             onClick={() => {
               setSelectedBook("");
               setSelectedUpdateChapter("");
@@ -307,7 +307,7 @@ export const ChapterDashboard = () => {
       ================================================== */}
 
       {showChapterForm && (
-        <div className="mt-6 rounded-xl border border-green-100 bg-white p-6 shadow-sm">
+        <div className="mt-6 rounded-xl  bg-white p-6 shadow-sm">
 
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-semibold text-gray-900">
@@ -381,7 +381,7 @@ export const ChapterDashboard = () => {
                   }))
                 }
                 placeholder="اردو عنوان"
-                className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-green-600 focus:ring-1 focus:ring-green-600"
+                className="mt-2 w-full rounded-lg border urdu-text border-gray-300 px-4 py-3 outline-none transition focus:border-green-600 focus:ring-1 focus:ring-green-600"
               />
             </div>
 
@@ -441,7 +441,7 @@ export const ChapterDashboard = () => {
 
             <button
               onClick={handleAddChapter}
-              className="rounded-lg bg-green-700 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-green-800"
+              className="rounded-lg bg-[#385d50] px-5 py-2.5 text-sm font-medium text-white transition "
             >
               Add Chapter
             </button>
@@ -454,7 +454,7 @@ export const ChapterDashboard = () => {
       ================================================== */}
 
       {showUpdateChapterForm && (
-        <div className="mt-6 rounded-xl border border-green-100 bg-white p-6 shadow-sm">
+        <div className="mt-6 rounded-xl  bg-white p-6 shadow-sm">
 
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-semibold text-gray-900">
@@ -628,9 +628,9 @@ export const ChapterDashboard = () => {
             <button
               onClick={handleUpdateChapter}
               disabled={!selectedUpdateChapter}
-              className="rounded-lg bg-green-700 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-lg bg-[#385d50] px-5 py-2.5 text-sm font-medium text-white transition  disabled:cursor-not-allowed disabled:opacity-50"
             >
-              Update Chapter
+              Update 
             </button>
           </div>
 

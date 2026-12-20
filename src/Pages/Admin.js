@@ -86,17 +86,17 @@ export const Admin = () => {
 
             <div>
               <label className="mb-2 block text-sm font-medium text-[#385d50]">
-                Email
+                User ID
               </label>
 
               <div className="relative">
                 <i className="bi bi-envelope absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
 
                 <input
-                  type="email"
+                  type="text"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter email"
+                  placeholder="Enter User ID"
                   className="w-full rounded-lg border border-gray-300 py-3 pl-10 pr-3 outline-none transition focus:border-[#385d50] focus:ring-1 focus:ring-[#385d50]"
                   required
                 />

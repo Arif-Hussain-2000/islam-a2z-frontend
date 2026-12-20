@@ -323,11 +323,11 @@ export const HadithDashboard = () => {
     fetchBooks();
   }, []);
   return (
-    <div className="mt-8 rounded-xl border border-green-100 bg-white p-6 shadow-sm">
+    <div className="mt-8 rounded-xl  bg-white p-6 shadow-sm">
         {/* TOAST */} {toast && ( <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} /> )}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-xl font-bold text-gray-900">Hadiths</h2>
+          <h2 className="text-xl font-bold text-[#385d50]">Hadiths</h2>
         </div>
         <div className="flex gap-3">
           {/* ADD HADITH */}
@@ -338,7 +338,7 @@ export const HadithDashboard = () => {
               resetHadithForm();
               setShowHadithForm(true);
             }}
-            className="w-fit rounded-lg bg-green-700 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-green-800"
+            className="w-fit rounded-lg bg-[#385d50] px-5 py-2.5 text-sm font-medium text-white transition "
           >
             + Add
           </button>
@@ -351,14 +351,14 @@ export const HadithDashboard = () => {
               resetHadithForm();
               setShowUpdateHadithForm(true);
             }}
-            className="w-fit rounded-lg border border-green-200 px-5 py-2.5 text-sm font-medium text-green-700 transition hover:bg-green-50"
+            className="w-fit rounded-lg border border-[#385d50] px-5 py-2.5 text-sm font-medium text-[#385d50] transition "
           >
             Update
           </button>
         </div>
       </div>
       {showHadithForm && (
-        <div className="mt-6 border-t border-green-100 pt-6">
+        <div className="mt-6  pt-6">
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-semibold text-gray-900">
               Add New Hadith
@@ -503,7 +503,7 @@ export const HadithDashboard = () => {
           </div>
           <div className="mt-6">
             <h3 className="text-lg font-semibold text-gray-900">
-              Raavi / Narrator
+              Grade
             </h3>
 
             <div className="mt-4">
@@ -588,7 +588,7 @@ export const HadithDashboard = () => {
 
             <button
               onClick={handleAddHadith}
-              className="rounded-lg bg-green-700 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-green-800"
+              className="rounded-lg bg-[#385d50] px-5 py-2.5 text-sm font-medium text-white transition "
             >
               Submit
             </button>
@@ -796,7 +796,7 @@ export const HadithDashboard = () => {
 
           <div className="mt-6">
             <h3 className="text-lg font-semibold text-gray-900">
-              Raavi / Narrator
+              Grade
             </h3>
 
             <div className="mt-4">
@@ -892,9 +892,9 @@ export const HadithDashboard = () => {
 
             <button
               onClick={handleUpdateHadith}
-              className="rounded-lg bg-green-700 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-green-800"
+              className="rounded-lg bg-[#385d50] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-green-800"
             >
-              Update Hadith
+              Update 
             </button>
           </div>
         </div>

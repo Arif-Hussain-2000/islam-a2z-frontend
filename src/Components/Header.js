@@ -98,7 +98,7 @@ export const Header = () => {
             </NavLink>
 
             <NavLink
-              to="/connect"
+              to="/course"
               onClick={() => setMenuOpen(false)}
               className={navClass}
             >

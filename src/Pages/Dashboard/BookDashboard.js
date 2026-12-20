@@ -181,7 +181,7 @@ export const BookDashboaard = () => {
   };
 
   return (
-    <div className="rounded-xl border border-green-100 bg-white p-6 shadow-sm">
+    <div className="rounded-xl bg-white p-6 shadow-sm">
 
       {/* Toast */}
       {toast && (
@@ -195,14 +195,14 @@ export const BookDashboaard = () => {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Books</h2>
+          <h2 className="text-2xl font-bold text-[#385d50]">Books</h2>
         </div>
 
         <div className="flex gap-3">
 
           {/* ADD */}
           <button
-            className="rounded-lg bg-green-700 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-green-800"
+            className="rounded-lg bg-[#385d50] px-5 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5"
             onClick={() => {
               resetForm();
               setShowBookForm(true);
@@ -214,7 +214,7 @@ export const BookDashboaard = () => {
 
           {/* UPDATE */}
           <button
-            className="rounded-lg border border-green-200 px-5 py-2.5 text-sm font-medium text-green-700 transition hover:bg-green-50"
+            className="rounded-lg border border-[#385d50] px-5 py-2.5 text-sm font-medium text-[#385d50] transition hover:-translate-y-0.5"
             onClick={() => {
               resetForm();
               setShowBookForm(false);
@@ -230,7 +230,7 @@ export const BookDashboaard = () => {
 
       {/* ADD FORM */}
       {showBookForm && (
-        <div className="mt-6 rounded-xl border border-green-100 bg-white p-6 shadow-sm">
+        <div className="mt-6 rounded-xl  bg-white p-6 shadow-sm">
 
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-semibold text-gray-900">
@@ -239,7 +239,7 @@ export const BookDashboaard = () => {
 
             <button
               onClick={handleCancelBookForm}
-              className="text-xl text-gray-400 hover:text-gray-700"
+              className="text-xl text-gray-900 hover:text-gray-700"
             >
               ×
             </button>
@@ -308,7 +308,7 @@ export const BookDashboaard = () => {
 
             <button
               onClick={handleAddBook}
-              className="rounded-lg bg-green-700 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-green-800"
+              className="rounded-lg bg-[#385d50] px-5 py-2.5 text-sm font-medium text-white transition "
             >
               Submit
             </button>
@@ -319,7 +319,7 @@ export const BookDashboaard = () => {
 
       {/* UPDATE FORM */}
       {showUpdateBookForm && (
-        <div className="mt-6 rounded-xl border border-green-100 bg-white p-6 shadow-sm">
+        <div className="mt-6 rounded-xl border  bg-white p-6 shadow-sm">
 
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-semibold text-gray-900">
@@ -328,7 +328,7 @@ export const BookDashboaard = () => {
 
             <button
               onClick={handleCancelUpdateBook}
-              className="text-xl text-gray-400 hover:text-gray-700"
+              className="text-xl text-gray-900 hover:text-gray-700"
             >
               ×
             </button>
@@ -416,9 +416,9 @@ export const BookDashboaard = () => {
 
             <button
               onClick={handleUpdateBook}
-              className="rounded-lg bg-green-700 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-green-800"
+              className="rounded-lg bg-[#385d50] px-5 py-2.5 text-sm font-medium text-white transition "
             >
-              Update Book
+              Update
             </button>
           </div>
 
