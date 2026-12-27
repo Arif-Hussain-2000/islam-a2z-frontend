@@ -8,23 +8,27 @@ export const HadithDashboard = () => {
   const [selectedHadithChapter, setSelectedHadithChapter] = useState("");
   const [hadithNumber, setHadithNumber] = useState("");
   const [hadithTitle, setHadithTitle] = useState("");
+  const [citation,setCitation]= useState("");
   const [arabic, setArabic] = useState("");
   const [urdu, setUrdu] = useState("");
   const [english, setEnglish] = useState("");
-  const [roman,setRoman] = useState("")
+  const [roman, setRoman] = useState("");
   const [narratorUrdu, setNarratorUrdu] = useState("");
   const [narratorEnglish, setNarratorEnglish] = useState("");
   const [explanationUrdu, setExplanationUrdu] = useState("");
   const [explanationEnglish, setExplanationEnglish] = useState("");
-  const [explanationRoman,setExplanationRoman] = useState("");
+  const [explanationRoman, setExplanationRoman] = useState("");
   const [showUpdateHadithForm, setShowUpdateHadithForm] = useState(false);
   const [hadiths, setHadiths] = useState([]);
   const [selectedUpdateHadith, setSelectedUpdateHadith] = useState("");
-  const [toast,setToast]=useState(null);
+  const [toast, setToast] = useState(null);
+  const isAdmin = Boolean(sessionStorage.getItem("adminToken"));
   // Fetch Books
   const fetchBooks = async () => {
     try {
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/books`);
+      const response = await fetch(
+        `${process.env.REACT_APP_API_URL}/api/books`,
+      );
 
       const data = await response.json();
 
@@ -64,6 +68,7 @@ export const HadithDashboard = () => {
 
     setHadithNumber("");
     setHadithTitle("");
+    setCitation("");
     setArabic("");
     setUrdu("");
     setEnglish("");
@@ -77,20 +82,24 @@ export const HadithDashboard = () => {
 
   const handleAddHadith = async () => {
     if (!selectedHadithBook) {
-      setToast({ message: "Please select a book", type: "error", });
+      setToast({ message: "Please select a book", type: "error" });
       return;
     }
 
     if (!selectedHadithChapter) {
-      setToast({ message: "Please select a chapter", type: "error", });
+      setToast({ message: "Please select a chapter", type: "error" });
       return;
     }
 
     if (!hadithNumber) {
-      setToast({ message: "Please Enter Hadith no.", type: "error", });
+      setToast({ message: "Please Enter Hadith no.", type: "error" });
       return;
     }
-    if(!hadithTitle){
+    if (!hadithTitle) {
+      alert("Please Enter Hadith Title");
+      return;
+    }
+     if (!citation) {
       alert("Please Enter Hadith Title");
       return;
     }
@@ -109,24 +118,32 @@ export const HadithDashboard = () => {
       alert("Please enter English translation");
       return;
     }
-     if (!roman.trim()) {
+    if (!roman.trim()) {
       alert("Please enter Roman translation");
       return;
     }
 
     try {
-      const token = sessionStorage.getItem("adminToken");
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/hadiths`, {
+      const isAdmin = Boolean(sessionStorage.getItem("adminToken"));
+
+      const token = isAdmin
+        ? sessionStorage.getItem("adminToken")
+        : sessionStorage.getItem("userToken");
+
+      const url = isAdmin ? "/api/hadiths" : "/api/submissions/hadith";
+
+      const response = await fetch(`${process.env.REACT_APP_API_URL}${url}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
           bookId: selectedHadithBook,
           chapterId: selectedHadithChapter,
           hadithNumber: Number(hadithNumber),
           hadithTitle,
+          citation,
           arabic,
           urdu,
           english,
@@ -152,7 +169,8 @@ export const HadithDashboard = () => {
       }
 
       setHadithNumber("");
-      setHadithTitle("")
+      setHadithTitle("");
+      setCitation("");
       setArabic("");
       setUrdu("");
       setEnglish("");
@@ -183,10 +201,11 @@ export const HadithDashboard = () => {
 
     setHadithNumber(selectedHadith.hadithNumber);
     setHadithTitle(selectedHadith.hadithTitle);
+    setCitation(selectedHadith.citation)
     setArabic(selectedHadith.arabic);
     setUrdu(selectedHadith.urdu);
     setEnglish(selectedHadith.english);
-    setRoman(selectedHadith.roman)
+    setRoman(selectedHadith.roman);
     setNarratorUrdu(selectedHadith.narrator?.urdu || "");
 
     setNarratorEnglish(selectedHadith.narrator?.english || "");
@@ -219,11 +238,14 @@ export const HadithDashboard = () => {
       alert("Please enter hadith number");
       return;
     }
-    if(!hadithTitle){
+    if (!hadithTitle) {
       alert("Please enter Hadith Title");
       return;
     }
-
+    if (!citation) {
+      alert("Please enter Hadith Title");
+      return;
+    }
     if (!arabic.trim()) {
       alert("Please enter Arabic Hadith");
       return;
@@ -240,20 +262,21 @@ export const HadithDashboard = () => {
     }
 
     try {
-      const token=sessionStorage.getItem("adminToken");
+      const token = sessionStorage.getItem("adminToken");
       const response = await fetch(
         `${process.env.REACT_APP_API_URL}/api/hadiths/${selectedUpdateHadith}`,
         {
           method: "PUT",
           headers: {
             "Content-Type": "application/json",
-            Authorization:`Bearer ${token}`
+            Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify({
             bookId: selectedHadithBook,
             chapterId: selectedHadithChapter,
             hadithNumber: Number(hadithNumber),
             hadithTitle,
+            citation,
             arabic,
             urdu,
             english,
@@ -287,6 +310,7 @@ export const HadithDashboard = () => {
 
       setHadithNumber("");
       setHadithTitle("");
+      setCitation("");
       setArabic("");
       setUrdu("");
       setEnglish("");
@@ -324,7 +348,14 @@ export const HadithDashboard = () => {
   }, []);
   return (
     <div className="mt-8 rounded-xl  bg-white p-6 shadow-sm">
-        {/* TOAST */} {toast && ( <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} /> )}
+      {/* TOAST */}{" "}
+      {toast && (
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast(null)}
+        />
+      )}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-xl font-bold text-[#385d50]">Hadiths</h2>
@@ -345,7 +376,7 @@ export const HadithDashboard = () => {
 
           {/* UPDATE HADITH */}
 
-          <button
+         {isAdmin && <button
             onClick={() => {
               setShowHadithForm(false);
               resetHadithForm();
@@ -354,7 +385,7 @@ export const HadithDashboard = () => {
             className="w-fit rounded-lg border border-[#385d50] px-5 py-2.5 text-sm font-medium text-[#385d50] transition "
           >
             Update
-          </button>
+          </button>}
         </div>
       </div>
       {showHadithForm && (
@@ -441,12 +472,25 @@ export const HadithDashboard = () => {
               Hadith Title
             </label>
             <input
-            type="text"
-            value={hadithTitle}
-            disabled={!hadithNumber}
-            onChange={(e)=>setHadithTitle(e.target.value)}
-            placeholder="Enter Hadith title"
-            className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-green-600 focus:ring-1 focus:ring-green-600"
+              type="text"
+              value={hadithTitle}
+              disabled={!hadithNumber}
+              onChange={(e) => setHadithTitle(e.target.value)}
+              placeholder="Enter Hadith title"
+              className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-green-600 focus:ring-1 focus:ring-green-600"
+            />
+          </div>
+           <div className="mt-5">
+            <label className="block text-sm font-medium text-gray-700">
+              Citation
+            </label>
+
+            <textarea
+              value={citation}
+              onChange={(e) => setCitation(e.target.value)}
+              rows="5"
+              dir="rtl"
+              className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 text-right outline-none transition focus:border-green-600 focus:ring-1 focus:ring-green-600"
             />
           </div>
           <div className="mt-5">
@@ -488,7 +532,7 @@ export const HadithDashboard = () => {
               className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-green-600 focus:ring-1 focus:ring-green-600"
             />
           </div>
-          
+
           <div className="mt-5">
             <label className="block text-sm font-medium text-gray-700">
               Roman Translation
@@ -502,9 +546,7 @@ export const HadithDashboard = () => {
             />
           </div>
           <div className="mt-6">
-            <h3 className="text-lg font-semibold text-gray-900">
-              Grade
-            </h3>
+            <h3 className="text-lg font-semibold text-gray-900">Grade</h3>
 
             <div className="mt-4">
               <label className="block text-sm font-medium text-gray-700">
@@ -562,7 +604,7 @@ export const HadithDashboard = () => {
                 className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-green-600 focus:ring-1 focus:ring-green-600"
               />
             </div>
-             <div className="mt-4">
+            <div className="mt-4">
               <label className="block text-sm font-medium text-gray-700">
                 Roman
               </label>
@@ -715,17 +757,31 @@ export const HadithDashboard = () => {
               className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-green-600 focus:ring-1 focus:ring-green-600"
             />
           </div>
-           <div className="mt-5">
+          <div className="mt-5">
             <label className="block text-sm font-medium text-gray-700">
               Hadith Title
             </label>
             <input
-            type="text"
-            value={hadithTitle}
-            disabled={!hadithNumber}
-            onChange={(e)=>setHadithTitle(e.target.value)}
-            placeholder="Enter Hadith title"
-            className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-green-600 focus:ring-1 focus:ring-green-600"
+              type="text"
+              value={hadithTitle}
+              disabled={!hadithNumber}
+              onChange={(e) => setHadithTitle(e.target.value)}
+              placeholder="Enter Hadith title"
+              className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-green-600 focus:ring-1 focus:ring-green-600"
+            />
+          </div>
+           <div className="mt-5">
+            <label className="block text-sm font-medium text-gray-700">
+              Citation
+            </label>
+
+            <textarea
+              value={citation}
+              onChange={(e) => setCitation(e.target.value)}
+              placeholder="Enter Arabic Hadith"
+              rows="5"
+              dir="rtl"
+              className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 text-right outline-none transition focus:border-green-600 focus:ring-1 focus:ring-green-600"
             />
           </div>
 
@@ -795,9 +851,7 @@ export const HadithDashboard = () => {
           {/* NARRATOR */}
 
           <div className="mt-6">
-            <h3 className="text-lg font-semibold text-gray-900">
-              Grade
-            </h3>
+            <h3 className="text-lg font-semibold text-gray-900">Grade</h3>
 
             <div className="mt-4">
               <label className="block text-sm font-medium text-gray-700">
@@ -862,7 +916,7 @@ export const HadithDashboard = () => {
                 className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-green-600 focus:ring-1 focus:ring-green-600"
               />
             </div>
-               <div className="mt-4">
+            <div className="mt-4">
               <label className="block text-sm font-medium text-gray-700">
                 Roman
               </label>
@@ -894,7 +948,7 @@ export const HadithDashboard = () => {
               onClick={handleUpdateHadith}
               className="rounded-lg bg-[#385d50] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-green-800"
             >
-              Update 
+              Update
             </button>
           </div>
         </div>

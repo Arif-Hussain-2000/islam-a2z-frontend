@@ -7,58 +7,84 @@ export const Admin = () => {
 
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    try {
-      const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/api/auth/login`,
+  try {
+    // First: Admin Login
+    const adminResponse = await fetch(
+      `${process.env.REACT_APP_API_URL}/api/auth/login`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, password }),
+      },
+    );
+
+    const adminData = await adminResponse.json();
+
+    // Admin Login Successful
+    if (adminResponse.ok) {
+      const token = adminData.token;
+
+      sessionStorage.setItem("adminToken", token);
+
+      const meResponse = await fetch(
+        `${process.env.REACT_APP_API_URL}/api/auth/me`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        },
+      );
+
+      if (meResponse.ok) {
+        navigate("/admin/dashboard");
+        return;
+      }
+
+      sessionStorage.removeItem("adminToken");
+      sessionStorage.removeItem("userToken");
+      console.log("Admin verification failed");
+      return;
+    }
+
+    // Second: User Login
+    if (adminResponse.status === 401) {
+      const userResponse = await fetch(
+        `${process.env.REACT_APP_API_URL}/api/users/login`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ email, password }),
+          body: JSON.stringify({
+            userId: email,
+            password,
+          }),
         },
       );
 
-      const data = await response.json();
+      const userData = await userResponse.json();
 
-      if (!response.ok) {
-        console.log(data.message || "Login failed");
-        return;
-      }
-
-      const Token = data.token;
-
-      sessionStorage.setItem("adminToken", Token);
-
-      const meResponse = await fetch(
-        `${process.env.REACT_APP_API_URL}/api/auth/me`,
-        {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${Token}`,
-          },
-        },
-      );
-
-      const meData = await meResponse.json();
-
-      console.log("Admin verification:", meData);
-
-      if (meResponse.ok) {
-        setTimeout(() => {
-          navigate("/admin/dashboard");
-        }, 3000);
+      if (userResponse.ok) {
+        sessionStorage.setItem("userToken", userData.token);
+        navigate("/admin/dashboard");
       } else {
-        sessionStorage.removeItem("adminToken");
-        console.log(meData.message || "Admin verification failed");
+        console.log(userData.message || "Invalid User ID or password");
       }
-    } catch (error) {
-      console.log("Login error:", error);
+
+      return;
     }
-  };
+
+    console.log(adminData.message || "Login failed");
+
+  } catch (error) {
+    console.log("Login error:", error);
+  }
+};
 
   return (
     <div className="flex min-h-screen flex-col bg-[#385d50] md:flex-row">
@@ -69,7 +95,9 @@ export const Admin = () => {
           <h1 className="text-3xl font-bold tracking-wide text-white md:text-4xl">
             Welcome Back! Admin
           </h1>
-          <p className="mt-5 text-bold text-white font-bold">Sign in to manage and maintain the Islam A2Z platform.</p>
+          <p className="mt-5 text-bold text-white font-bold">
+            Sign in to manage and maintain the Islam A2Z platform.
+          </p>
         </div>
       </div>
 

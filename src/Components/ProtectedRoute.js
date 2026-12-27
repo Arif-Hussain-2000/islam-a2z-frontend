@@ -8,32 +8,51 @@ export const ProtectedRoute = ({ children }) => {
 
     useEffect(() => {
 
-        const verifyAdmin = async () => {
+        const verifyUser = async () => {
 
-            const token = sessionStorage.getItem("adminToken");
-
-            if (!token) {
-                setLoading(false);
-                return;
-            }
+            const adminToken = sessionStorage.getItem("adminToken");
+            const userToken = sessionStorage.getItem("userToken");
 
             try {
 
-                const response = await fetch(
-                    `${process.env.REACT_APP_API_URL}/api/auth/me`,
-                    {
-                        method: "GET",
+                // Admin Verification
+                if (adminToken) {
 
-                        headers: {
-                            Authorization: `Bearer ${token}`
+                    const response = await fetch(
+                        `${process.env.REACT_APP_API_URL}/api/auth/me`,
+                        {
+                            headers: {
+                                Authorization: `Bearer ${adminToken}`
+                            }
                         }
-                    }
-                );
+                    );
 
-                if (response.ok) {
-                    setAuthenticated(true);
-                } else {
+                    if (response.ok) {
+                        setAuthenticated(true);
+                        return;
+                    }
+
                     sessionStorage.removeItem("adminToken");
+                }
+
+                // User Verification
+                if (userToken) {
+
+                    const response = await fetch(
+                        `${process.env.REACT_APP_API_URL}/api/users/me`,
+                        {
+                            headers: {
+                                Authorization: `Bearer ${userToken}`
+                            }
+                        }
+                    );
+
+                    if (response.ok) {
+                        setAuthenticated(true);
+                        return;
+                    }
+
+                    sessionStorage.removeItem("userToken");
                 }
 
             } catch (error) {
@@ -45,9 +64,10 @@ export const ProtectedRoute = ({ children }) => {
                 setLoading(false);
 
             }
+
         };
 
-        verifyAdmin();
+        verifyUser();
 
     }, []);
 

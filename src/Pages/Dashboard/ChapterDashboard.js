@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 export const ChapterDashboard = () => {
+  const isAdmin = Boolean(sessionStorage.getItem("adminToken"));
   // Data
   const [books, setBooks] = useState([]);
   const [chapters, setChapters] = useState([]);
@@ -35,7 +36,7 @@ export const ChapterDashboard = () => {
   const fetchBooks = async () => {
     try {
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/api/books`
+        `${process.env.REACT_APP_API_URL}/api/books`,
       );
 
       const data = await response.json();
@@ -59,7 +60,7 @@ export const ChapterDashboard = () => {
   const fetchChapters = async (bookId) => {
     try {
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/api/chapters?bookId=${bookId}`
+        `${process.env.REACT_APP_API_URL}/api/chapters?bookId=${bookId}`,
       );
 
       const data = await response.json();
@@ -93,27 +94,30 @@ export const ChapterDashboard = () => {
     }
 
     try {
-      const token = sessionStorage.getItem("adminToken");
+      const isAdmin = Boolean(sessionStorage.getItem("adminToken"));
 
-      const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/api/chapters`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
+      const token = isAdmin
+        ? sessionStorage.getItem("adminToken")
+        : sessionStorage.getItem("userToken");
+
+      const url ="/api/chapters";
+
+      const response = await fetch(`${process.env.REACT_APP_API_URL}${url}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          bookId: selectedBook,
+          chapterNumber: Number(chapterNumber),
+          title: {
+            urdu: chapterTitle.urdu.trim(),
+            english: chapterTitle.english.trim(),
+            roman: chapterTitle.roman.trim(),
           },
-          body: JSON.stringify({
-            bookId: selectedBook,
-            chapterNumber: Number(chapterNumber),
-            title: {
-              urdu: chapterTitle.urdu.trim(),
-              english: chapterTitle.english.trim(),
-              roman: chapterTitle.roman.trim(),
-            },
-          }),
-        }
-      );
+        }),
+      });
 
       const data = await response.json();
 
@@ -142,7 +146,7 @@ export const ChapterDashboard = () => {
     setSelectedUpdateChapter(chapterId);
 
     const selectedChapter = chapters.find(
-      (chapter) => chapter._id === chapterId
+      (chapter) => chapter._id === chapterId,
     );
 
     if (selectedChapter) {
@@ -229,7 +233,7 @@ export const ChapterDashboard = () => {
               roman: chapterTitle.roman.trim(),
             },
           }),
-        }
+        },
       );
 
       const data = await response.json();
@@ -255,7 +259,6 @@ export const ChapterDashboard = () => {
 
   return (
     <div className="mt-8 rounded-xl  bg-white p-6 shadow-sm">
-
       {/* HEADER */}
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -264,7 +267,6 @@ export const ChapterDashboard = () => {
         </div>
 
         <div className="flex gap-3">
-
           {/* ADD BUTTON */}
 
           <button
@@ -284,7 +286,7 @@ export const ChapterDashboard = () => {
 
           {/* UPDATE BUTTON */}
 
-          <button
+         { isAdmin && <button
             className="rounded-lg border border-[#385d50] px-5 py-2.5 text-sm font-medium text-[#385d50] transition "
             onClick={() => {
               setSelectedBook("");
@@ -298,7 +300,7 @@ export const ChapterDashboard = () => {
             }}
           >
             Update
-          </button>
+          </button>}
         </div>
       </div>
 
@@ -308,7 +310,6 @@ export const ChapterDashboard = () => {
 
       {showChapterForm && (
         <div className="mt-6 rounded-xl  bg-white p-6 shadow-sm">
-
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-semibold text-gray-900">
               Add New Chapter
@@ -362,7 +363,6 @@ export const ChapterDashboard = () => {
           {/* THREE LANGUAGE TITLES */}
 
           <div className="mt-4 grid gap-4 md:grid-cols-3">
-
             {/* URDU */}
 
             <div>
@@ -426,7 +426,6 @@ export const ChapterDashboard = () => {
                 className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-green-600 focus:ring-1 focus:ring-green-600"
               />
             </div>
-
           </div>
 
           {/* BUTTONS */}
@@ -455,7 +454,6 @@ export const ChapterDashboard = () => {
 
       {showUpdateChapterForm && (
         <div className="mt-6 rounded-xl  bg-white p-6 shadow-sm">
-
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-semibold text-gray-900">
               Update Existing Chapter
@@ -525,7 +523,6 @@ export const ChapterDashboard = () => {
           {/* EDIT FIELDS */}
 
           <div className="mt-5">
-
             {/* CHAPTER NUMBER */}
 
             <label className="block text-sm font-medium text-gray-700">
@@ -544,7 +541,6 @@ export const ChapterDashboard = () => {
             {/* THREE LANGUAGE TITLES */}
 
             <div className="mt-4 grid gap-4 md:grid-cols-3">
-
               {/* URDU */}
 
               <div>
@@ -611,7 +607,6 @@ export const ChapterDashboard = () => {
                   className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-green-600 focus:ring-1 focus:ring-green-600 disabled:bg-gray-100"
                 />
               </div>
-
             </div>
           </div>
 
@@ -630,10 +625,9 @@ export const ChapterDashboard = () => {
               disabled={!selectedUpdateChapter}
               className="rounded-lg bg-[#385d50] px-5 py-2.5 text-sm font-medium text-white transition  disabled:cursor-not-allowed disabled:opacity-50"
             >
-              Update 
+              Update
             </button>
           </div>
-
         </div>
       )}
     </div>

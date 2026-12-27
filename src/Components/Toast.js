@@ -5,7 +5,7 @@ export const Toast = ({ message, type = "success", onClose }) => {
   useEffect(() => {
     const timer = setTimeout(() => {
       onClose();
-    }, 3000);
+    }, 2000);
 
     return () => clearTimeout(timer);
   }, [onClose]);
@@ -39,7 +39,7 @@ export const Toast = ({ message, type = "success", onClose }) => {
       <div className="h-1 w-full bg-gray-200">
         <div
           className={`h-full w-full origin-left ${
-            isSuccess ? "bg-green-600" : "bg-red-600"
+            isSuccess ? "bg-[#385d50]" : "bg-red-600"
           }`}
           style={{
             animation: "toastProgress 3s linear forwards",
