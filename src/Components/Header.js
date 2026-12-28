@@ -24,8 +24,11 @@ export const Header = () => {
             to="/"
             className="justify-self-start text-xl font-bold tracking-wide text-white"
           >
-              <img src={logo} alt="Islam A2Z Logo" className="h-16 w-30 object-contain" />
-
+            <img
+              src={logo}
+              alt="Islam A2Z Logo"
+              className="h-16 w-30 object-contain"
+            />
           </Link>
 
           {/* Center Navigation */}
@@ -51,9 +54,10 @@ export const Header = () => {
           <div className="justify-self-end">
             <Link
               to="/admin"
-              className="ml-4 text-white hover:text-[#F9BF29]"
+              className="ml-4 flex items-center gap-2 text-white transition-colors hover:text-[#F9BF29]"
             >
               <i className="bi bi-person text-xl"></i>
+              <span className="text-sm font-medium">Sign in</span>
             </Link>
           </div>
         </nav>
@@ -62,7 +66,11 @@ export const Header = () => {
 
         <div className="flex h-[72px] items-center justify-between md:hidden px-10">
           <Link to="/" className="text-xl font-bold tracking-wide text-white">
-              <img src={logo} alt="Islam A2Z Logo" className="h-12 w-auto object-contain" />
+            <img
+              src={logo}
+              alt="Islam A2Z Logo"
+              className="h-12 w-auto object-contain"
+            />
           </Link>
 
           <button
@@ -112,11 +120,13 @@ export const Header = () => {
             >
               Books
             </NavLink>
-             <Link
+            <Link
               to="/admin"
-              className="ml-4 text-white hover:text-[#F9BF29]"
+              onClick={() => setMenuOpen(false)}
+              className="ml-4 flex items-center gap-2 text-white transition-colors hover:text-[#F9BF29]"
             >
               <i className="bi bi-person text-xl"></i>
+              <span className="text-sm font-medium">Sign in</span>
             </Link>
           </div>
         </nav>

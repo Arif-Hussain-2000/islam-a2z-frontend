@@ -8,7 +8,7 @@ export const HadithDashboard = () => {
   const [selectedHadithChapter, setSelectedHadithChapter] = useState("");
   const [hadithNumber, setHadithNumber] = useState("");
   const [hadithTitle, setHadithTitle] = useState("");
-  const [citation,setCitation]= useState("");
+  const [citation, setCitation] = useState("");
   const [arabic, setArabic] = useState("");
   const [urdu, setUrdu] = useState("");
   const [english, setEnglish] = useState("");
@@ -96,30 +96,26 @@ export const HadithDashboard = () => {
       return;
     }
     if (!hadithTitle) {
-      alert("Please Enter Hadith Title");
-      return;
-    }
-     if (!citation) {
-      alert("Please Enter Hadith Title");
+      setToast({
+        message: "Please Enter Hadith Title",
+        type: "error",
+      });
       return;
     }
 
     if (!arabic.trim()) {
-      alert("Please enter Arabic Hadith");
+      setToast({
+        message: "Please Enter hadith in arabic",
+        type: "error",
+      });
       return;
     }
 
     if (!urdu.trim()) {
-      alert("Please enter Urdu translation");
-      return;
-    }
-
-    if (!english.trim()) {
-      alert("Please enter English translation");
-      return;
-    }
-    if (!roman.trim()) {
-      alert("Please enter Roman translation");
+      setToast({
+        message: "Please Enter Urdu Translation",
+        type: "error",
+      });
       return;
     }
 
@@ -201,7 +197,7 @@ export const HadithDashboard = () => {
 
     setHadithNumber(selectedHadith.hadithNumber);
     setHadithTitle(selectedHadith.hadithTitle);
-    setCitation(selectedHadith.citation)
+    setCitation(selectedHadith.citation);
     setArabic(selectedHadith.arabic);
     setUrdu(selectedHadith.urdu);
     setEnglish(selectedHadith.english);
@@ -219,45 +215,41 @@ export const HadithDashboard = () => {
 
   // Update Hadith
   const handleUpdateHadith = async () => {
-    if (!selectedUpdateHadith) {
-      alert("Please select a Hadith");
-      return;
-    }
-
     if (!selectedHadithBook) {
-      alert("Please select a book");
+      setToast({ message: "Please select a book", type: "error" });
       return;
     }
 
     if (!selectedHadithChapter) {
-      alert("Please select a chapter");
+      setToast({ message: "Please select a chapter", type: "error" });
       return;
     }
 
     if (!hadithNumber) {
-      alert("Please enter hadith number");
+      setToast({ message: "Please Enter Hadith no.", type: "error" });
       return;
     }
     if (!hadithTitle) {
-      alert("Please enter Hadith Title");
+      setToast({
+        message: "Please Enter Hadith Title",
+        type: "error",
+      });
       return;
     }
-    if (!citation) {
-      alert("Please enter Hadith Title");
-      return;
-    }
+
     if (!arabic.trim()) {
-      alert("Please enter Arabic Hadith");
+      setToast({
+        message: "Please Enter hadith in arabic",
+        type: "error",
+      });
       return;
     }
 
     if (!urdu.trim()) {
-      alert("Please enter Urdu translation");
-      return;
-    }
-
-    if (!english.trim()) {
-      alert("Please enter English translation");
+      setToast({
+        message: "Please Enter Urdu Translation",
+        type: "error",
+      });
       return;
     }
 
@@ -376,16 +368,18 @@ export const HadithDashboard = () => {
 
           {/* UPDATE HADITH */}
 
-         {isAdmin && <button
-            onClick={() => {
-              setShowHadithForm(false);
-              resetHadithForm();
-              setShowUpdateHadithForm(true);
-            }}
-            className="w-fit rounded-lg border border-[#385d50] px-5 py-2.5 text-sm font-medium text-[#385d50] transition "
-          >
-            Update
-          </button>}
+          {isAdmin && (
+            <button
+              onClick={() => {
+                setShowHadithForm(false);
+                resetHadithForm();
+                setShowUpdateHadithForm(true);
+              }}
+              className="w-fit rounded-lg border border-[#385d50] px-5 py-2.5 text-sm font-medium text-[#385d50] transition "
+            >
+              Update
+            </button>
+          )}
         </div>
       </div>
       {showHadithForm && (
@@ -480,7 +474,7 @@ export const HadithDashboard = () => {
               className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-green-600 focus:ring-1 focus:ring-green-600"
             />
           </div>
-           <div className="mt-5">
+          <div className="mt-5">
             <label className="block text-sm font-medium text-gray-700">
               Citation
             </label>
@@ -770,7 +764,7 @@ export const HadithDashboard = () => {
               className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-green-600 focus:ring-1 focus:ring-green-600"
             />
           </div>
-           <div className="mt-5">
+          <div className="mt-5">
             <label className="block text-sm font-medium text-gray-700">
               Citation
             </label>
